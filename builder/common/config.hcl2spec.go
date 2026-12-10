@@ -123,29 +123,31 @@ func (*FlatInstanceConfig) HCL2Spec() map[string]hcldec.Spec {
 	return s
 }
 
-// FlatNetworkConfig is an auto-generated flat version of NetworkConfig.
+// FlatNetworkHCLConfig is an auto-generated flat version of NetworkHCLConfig.
 // Where the contents of a field with a `mapstructure:,squash` tag are bubbled up.
-type FlatNetworkConfig struct {
-	SubnetID                 *string `mapstructure:"subnet_id" cty:"subnet_id" hcl:"subnet_id"`
-	AssociatePublicIpAddress *bool   `mapstructure:"associate_public_ip_address" cty:"associate_public_ip_address" hcl:"associate_public_ip_address"`
-	PublicAllocationID       *string `mapstructure:"public_allocation_id" cty:"public_allocation_id" hcl:"public_allocation_id"`
+type FlatNetworkHCLConfig struct {
+	SubnetID                 *string             `mapstructure:"subnet_id" cty:"subnet_id" hcl:"subnet_id"`
+	AssociatePublicIpAddress *bool               `mapstructure:"associate_public_ip_address" cty:"associate_public_ip_address" hcl:"associate_public_ip_address"`
+	PublicAllocationID       *string             `mapstructure:"public_allocation_id" cty:"public_allocation_id" hcl:"public_allocation_id"`
+	SecurityGroups           []map[string]string `mapstructure:"security_groups" cty:"security_groups" hcl:"security_groups"`
 }
 
-// FlatMapstructure returns a new FlatNetworkConfig.
-// FlatNetworkConfig is an auto-generated flat version of NetworkConfig.
+// FlatMapstructure returns a new FlatNetworkHCLConfig.
+// FlatNetworkHCLConfig is an auto-generated flat version of NetworkHCLConfig.
 // Where the contents a fields with a `mapstructure:,squash` tag are bubbled up.
-func (*NetworkConfig) FlatMapstructure() interface{ HCL2Spec() map[string]hcldec.Spec } {
-	return new(FlatNetworkConfig)
+func (*NetworkHCLConfig) FlatMapstructure() interface{ HCL2Spec() map[string]hcldec.Spec } {
+	return new(FlatNetworkHCLConfig)
 }
 
-// HCL2Spec returns the hcl spec of a NetworkConfig.
-// This spec is used by HCL to read the fields of NetworkConfig.
-// The decoded values from this spec will then be applied to a FlatNetworkConfig.
-func (*FlatNetworkConfig) HCL2Spec() map[string]hcldec.Spec {
+// HCL2Spec returns the hcl spec of a NetworkHCLConfig.
+// This spec is used by HCL to read the fields of NetworkHCLConfig.
+// The decoded values from this spec will then be applied to a FlatNetworkHCLConfig.
+func (*FlatNetworkHCLConfig) HCL2Spec() map[string]hcldec.Spec {
 	s := map[string]hcldec.Spec{
 		"subnet_id":                   &hcldec.AttrSpec{Name: "subnet_id", Type: cty.String, Required: false},
 		"associate_public_ip_address": &hcldec.AttrSpec{Name: "associate_public_ip_address", Type: cty.Bool, Required: false},
 		"public_allocation_id":        &hcldec.AttrSpec{Name: "public_allocation_id", Type: cty.String, Required: false},
+		"security_groups":             &hcldec.AttrSpec{Name: "security_groups", Type: cty.List(cty.Map(cty.String)), Required: false},
 	}
 	return s
 }

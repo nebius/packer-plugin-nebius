@@ -27,6 +27,7 @@ base image but creates the final image from an attached secondary disk.
 - `secondary_disk.type` (string) - Secondary disk type (e.g. `network_ssd`).
 - `base_image.parent_id` (string) - Parent for the base image family lookup (default public-images project).
 - `network.subnet_id` (string) - ID of the subnet for the build instance. If omitted, VPC uses the project's default subnet in the build region, creating the default network and subnet if needed.
+- `network.security_groups` (list of objects) - Security groups to attach to the build instance. Each object requires the string `id` of an existing group in the subnet's network. An omitted or empty list uses the network's default security group.
 - `network.associate_public_ip_address` (bool) - Allocate a public IP automatically.
 - `network.public_allocation_id` (string) - Preallocated public allocation ID to attach to the instance.
 - `image.labels` (map[string]string) - Labels to apply to the image.
@@ -74,6 +75,10 @@ source "nebius-image" "ubuntu2404-driverless" {
 
   network {
     associate_public_ip_address = true
+    security_groups = [
+      { id = "vpcsecuritygroup-xxxxxxxx" },
+      { id = "vpcsecuritygroup-yyyyyyyy" },
+    ]
   }
 
   instance {

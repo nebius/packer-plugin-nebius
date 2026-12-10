@@ -1,10 +1,12 @@
-//go:generate packer-sdc mapstructure-to-hcl2 -type ServiceAccountConfig,DiskConfig,SecondaryDiskConfig,BaseImageConfig,NetworkConfig,InstanceConfig,ImageConfig
+//go:generate packer-sdc mapstructure-to-hcl2 -type ServiceAccountConfig,DiskConfig,SecondaryDiskConfig,BaseImageConfig,NetworkHCLConfig,InstanceConfig,ImageConfig
 package common
 
 import (
 	"fmt"
 	"slices"
 	"strings"
+
+	"github.com/hashicorp/hcl/v2/hcldec"
 )
 
 type ServiceAccountConfig struct {
@@ -76,12 +78,36 @@ func (c *BaseImageConfig) Validate() error {
 }
 
 type NetworkConfig struct {
-	SubnetID                 string `mapstructure:"subnet_id"`
-	AssociatePublicIpAddress bool   `mapstructure:"associate_public_ip_address"`
-	PublicAllocationID       string `mapstructure:"public_allocation_id"`
+	SubnetID                 string                `mapstructure:"subnet_id"`
+	AssociatePublicIpAddress bool                  `mapstructure:"associate_public_ip_address"`
+	PublicAllocationID       string                `mapstructure:"public_allocation_id"`
+	SecurityGroups           []SecurityGroupConfig `mapstructure:"security_groups" mapstructure-to-hcl2:",skip"`
+}
+
+type SecurityGroupConfig struct {
+	ID string `mapstructure:"id"`
+}
+
+// NetworkHCLConfig exposes security_groups as a list attribute in Packer's plugin protocol.
+// Packer decodes each map into a SecurityGroupConfig.
+type NetworkHCLConfig struct {
+	NetworkConfig  `mapstructure:",squash"`
+	SecurityGroups []map[string]string `mapstructure:"security_groups"`
+}
+
+// The generated builder schema refers to the nested network block as FlatNetworkConfig.
+type FlatNetworkConfig = FlatNetworkHCLConfig
+
+func (*NetworkConfig) FlatMapstructure() interface{ HCL2Spec() map[string]hcldec.Spec } {
+	return new(FlatNetworkConfig)
 }
 
 func (c *NetworkConfig) Validate() error {
+	for i, group := range c.SecurityGroups {
+		if group.ID == "" {
+			return fmt.Errorf("network.security_groups[%d].id is required", i)
+		}
+	}
 	return nil
 }
 
