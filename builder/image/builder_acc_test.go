@@ -36,8 +36,6 @@ func TestAccImageBuilder(t *testing.T) {
 			template: bootDiskImageBuilderTemplate,
 			expectedPatterns: []string{
 				`Disk .* creation completed`,
-				`Subnet ID not specified, searching for default network...`,
-				`Found default subnet with ID: .*`,
 				`Creating temporary ED25519 SSH key for instance...`,
 				`Instance .* creation completed`,
 				`IP address is .*`,
@@ -62,8 +60,6 @@ func TestAccImageBuilder(t *testing.T) {
 			template: secondaryDiskImageBuilderTemplate,
 			expectedPatterns: []string{
 				`Disk .* creation completed`,
-				`Subnet ID not specified, searching for default network...`,
-				`Found default subnet with ID: .*`,
 				`Creating secondary disk...`,
 				`Secondary disk .* creation completed`,
 				`Creating temporary ED25519 SSH key for instance...`,

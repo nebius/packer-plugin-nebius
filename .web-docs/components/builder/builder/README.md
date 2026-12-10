@@ -26,7 +26,7 @@ base image but creates the final image from an attached secondary disk.
 - `secondary_disk.size_gibibytes` (number) - Secondary disk size, minimum 10 GiB (required when `image_source = "secondary_disk"`).
 - `secondary_disk.type` (string) - Secondary disk type (e.g. `network_ssd`).
 - `base_image.parent_id` (string) - Parent for the base image family lookup (default public-images project).
-- `network.subnet_id` (string) - The ID of an existing subnet that will be used to create the instance. If not provided, the plugin will attempt to find the project's default network.
+- `network.subnet_id` (string) - ID of the subnet for the build instance. If omitted, VPC uses the project's default subnet in the build region, creating the default network and subnet if needed.
 - `network.associate_public_ip_address` (bool) - Allocate a public IP automatically.
 - `network.public_allocation_id` (string) - Preallocated public allocation ID to attach to the instance.
 - `image.labels` (map[string]string) - Labels to apply to the image.
