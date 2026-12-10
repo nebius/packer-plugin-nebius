@@ -30,6 +30,10 @@ variable "NB_PUBLIC_ALLOCATION_ID" {
   type = string
 }
 
+variable "NB_SUBNET_ID" {
+  type = string
+}
+
 locals {
   nb_image_name = "acc-boot-disk-${uuidv4()}"
 }
@@ -55,6 +59,7 @@ source "nebius-image" "acceptance-boot-disk-image" {
 
   network {
     public_allocation_id = var.NB_PUBLIC_ALLOCATION_ID
+    subnet_id = var.NB_SUBNET_ID
   }
 
   instance {
