@@ -24,7 +24,7 @@ jobs:
       PKR_VAR_NB_PUB_KEY: ${{ vars.PKR_VAR_NB_PUB_KEY }}
       PKR_VAR_NB_PUBLIC_ALLOCATION_ID: ${{ vars.PKR_VAR_NB_PUBLIC_ALLOCATION_ID }}
       PKR_VAR_NB_PRIVATE_KEY: ${{ secrets.PKR_VAR_NB_PRIVATE_KEY }}
-      PKR_VAR_NB_SUBNET_ID: ${{ vars.PKR_VAR_NB_PUBLIC_SUBNET_ID }}
+      PKR_VAR_NB_SUBNET_ID: ${{ vars.PKR_VAR_NB_SUBNET_ID }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
