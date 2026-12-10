@@ -36,7 +36,6 @@ func (s *StepCreateInstance) Run(ctx context.Context, state multistep.StateBag) 
 	ui.Message("Creating instance...")
 
 	diskID := state.Get(stateDiskID).(string)
-	subnetID := state.Get(stateSubnetID).(string)
 
 	var publicIPAddress *computev1.PublicIPAddress
 	if s.config.NetworkConfig.AssociatePublicIpAddress || s.config.NetworkConfig.PublicAllocationID != "" {
@@ -68,7 +67,7 @@ func (s *StepCreateInstance) Run(ctx context.Context, state multistep.StateBag) 
 			},
 			NetworkInterfaces: []*computev1.NetworkInterfaceSpec{
 				{
-					SubnetId:        subnetID,
+					SubnetId:        s.config.NetworkConfig.SubnetID,
 					Name:            fmt.Sprintf("packer-%s-interface", uuid.New().String()),
 					IpAddress:       &computev1.IPAddress{},
 					PublicIpAddress: publicIPAddress,

@@ -59,7 +59,6 @@ func (b *Builder) Run(ctx context.Context, ui packer.Ui, hook packer.Hook) (pack
 	steps := []multistep.Step{
 		NewStepCreateDisk(b.sdk, b.config),
 		NewStepGetBaseImage(b.sdk, b.config),
-		NewStepFindNetwork(b.sdk, b.config),
 		&communicator.StepSSHKeyGen{
 			CommConf:            &b.config.Comm,
 			SSHTemporaryKeyPair: b.config.Comm.SSH.SSHTemporaryKeyPair,
